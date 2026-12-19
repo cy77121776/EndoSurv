@@ -1,0 +1,66 @@
+{
+  "title": "Explainable survival learning from endoscopic findings and clinical records for predicting ulcer healing and recurrence in adults with painless duodenal ulcers",
+  "source_sha256": "c3f3503a3d79d68f825546247af8ae77d73fb81114b81c0f9f73a01c4b02535c",
+  "package": "endosurv",
+  "domain": "Competing risks after endoscopy for painless duodenal ulcer",
+  "framework": "Python 3.11, PyTorch and SciPy. Section 2.11, lines 244–245.",
+  "compute": "The manuscript does not specify hardware, runtime or storage requirements.",
+  "datasets": [
+    {
+      "name": "MIMIC-IV",
+      "version": "3.1",
+      "source": "2.1, 6, ref 43",
+      "doi": "10.13026/kpb9-mt58",
+      "link_line": 1,
+      "license": "PhysioNet Credentialed Health Data License 1.5.0",
+      "access": "credentialed, DUA"
+    },
+    {
+      "name": "MIMIC-IV-Note",
+      "version": "2.2",
+      "source": "2.1, 6, ref 44",
+      "doi": "10.13026/1n74-ne17",
+      "link_line": 2,
+      "license": "PhysioNet Credentialed Health Data License 1.5.0",
+      "access": "credentialed, DUA"
+    },
+    {
+      "name": "Three-centre retrospective validation",
+      "period": "2019-2024",
+      "source": "2.1, 6",
+      "access": "private, by request",
+      "license": null
+    },
+    {
+      "name": "Prospective silent assessment",
+      "period": "2025",
+      "source": "2.1, 6",
+      "access": "private, by request",
+      "license": null
+    },
+    {
+      "name": "Paired vignette ratings",
+      "source": "2.1, 6",
+      "access": "private, by request",
+      "license": null
+    }
+  ],
+  "settings": "Sections 2.2 and 2.5–2.11 describe the study design. The optimizer settings, precision, seeds, penalty grid, knot locations and comparator parameters are engineering defaults in code/study.yaml.",
+  "code_source": "Section 7 L511-512. The analysis code, the deterministic numeric spine and the table and figure generators are available from the corresponding author on reasonable request.",
+  "implementation": "Independent research code. Original analysis assets unavailable. No third-party code copied.",
+  "input_references": {
+    "sources": "PhysioNet MIMIC-IV 3.1 hosp and MIMIC-IV-Note 2.2 note. See datasets and dataset_urls.txt.",
+    "schema_review": [
+      "MIT-LCP mimic-code, mimic-iv/buildmimic/postgres/create.sql",
+      "MIT-LCP mimic-code, mimic-iv-note/buildmimic/postgres/create.sql"
+    ],
+    "assay_review": [
+      "MIT-LCP mimic-code, mimic-iv/concepts/measurement/chemistry.sql",
+      "MIT-LCP mimic-code, mimic-iv/concepts/measurement/complete_blood_count.sql",
+      "MIT-LCP mimic-code, mimic-iv/concepts/measurement/inflammation.sql",
+      "PhysioNet MIMIC-IV open-access subset of 100 patients, release 2.2, d_labitems and d_icd_procedures"
+    ],
+    "compatibility_only": "The open-access subset was used for hospital table and checksum checks only. The study sources and access terms are listed separately under datasets.",
+    "local_mapping": "Review conventions and unit conversions are engineering defaults. Clinical procedures, progression, exposures and study membership require chart adjudication."
+  }
+}

@@ -1,0 +1,33 @@
+Rights and sources
+
+No grant to redistribute the manuscript, source clinical records, data
+dictionary, reader vignettes, fitted clinical models or the original study
+software is implied. The supplied manuscript specifies no distribution
+license for the original analysis. Rights to this independent source remain
+with the respective rights holders. No substitute open-source grant is made.
+
+MIMIC-IV version 3.1, DOI 10.13026/kpb9-mt58, and MIMIC-IV-Note version 2.2,
+DOI 10.13026/1n74-ne17, are governed by the PhysioNet Credentialed Health
+Data License and Data Use Agreement 1.5.0. Access to the other cohorts is
+by request under separate terms. No records or linked derived data are
+distributed here.
+
+Third-party libraries are installed separately. Their distributions retain
+their copyright notices, attribution files, license texts and bundled
+component terms. No library sources or binaries are vendored.
+
+NumPy Developers, copyright 2005-2024, BSD terms.
+Enthought, Inc., copyright 2001-2002 and SciPy Developers, copyright
+2003-2024, BSD terms.
+Scikit-learn developers, copyright 2007-2024, BSD 3-Clause terms.
+PyTorch, BSD 3-Clause terms and its bundled notices.
+OmegaConf, BSD terms.
+Scikit-survival, GNU GPL version 3 or later.
+XGBoost, Apache License 2.0.
+Matplotlib, license agreement for versions 1.3.0 and later.
+Pyparsing and mypy, MIT terms.
+
+The ENDOSURV methods originate in sections 2.1 to 2.11 of the supplied
+manuscript identified in study_record.json. Statistical sources include
+references 22-24, 31-32, 36-42 and 49-70. No original author implementation
+was included. The table and figure routines consume computed aggregates.

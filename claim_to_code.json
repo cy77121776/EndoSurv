@@ -1,0 +1,518 @@
+{
+  "title": "Explainable survival learning from endoscopic findings and clinical records for predicting ulcer healing and recurrence in adults with painless duodenal ulcers",
+  "source_sha256": "c3f3503a3d79d68f825546247af8ae77d73fb81114b81c0f9f73a01c4b02535c",
+  "scope": "PASS denotes a source-to-symbol review for the specified part. It makes no claim about patient outcomes, author code equivalence or independent replication. Unreported choices are engineering defaults. Runtime evidence is in verification_report.json.",
+  "symbol_format": "module.definition or module.class.method in code/endosurv. The manifest records source line spans.",
+  "claims": [
+    {
+      "id": "source",
+      "location": "§2.1 L87-99, §6, refs 43-44",
+      "claim": "Link MIMIC-IV 3.1 and Note 2.2 on subject and admission. Hold external centres out.",
+      "symbols": [
+        "mimic_tables.source_folder",
+        "records.rows",
+        "link.diagnoses",
+        "link.admissions",
+        "link.anchors",
+        "intake.inventory_hosp",
+        "intake.screen_tables",
+        "mimic_tables.upper_endoscopy",
+        "intake.note_candidates",
+        "intake.offset_lines",
+        "intake.review_tables",
+        "link.indices",
+        "link.read_spans",
+        "link.excerpts",
+        "link.link_public",
+        "experiments.Cohorts.read"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "The procedure code and title filters, line matching, date proposals and review register are engineering choices. They locate candidate records only. MIMIC-IV-Note supplies discharge and radiology narratives. A reviewer must establish procedure, site, symptom context and follow-up. Native study extracts were unavailable."
+    },
+    {
+      "id": "eligibility",
+      "location": "§2.2 L115-129",
+      "claim": "Age at least 18, 532.x or K26.x and active crater. Exclude symptoms, complications, surgery, malignancy, ZES and short event-free follow-up.",
+      "symbols": [
+        "records.screen",
+        "abstraction.duodenal",
+        "abstraction.symptomatic",
+        "abstraction.crater",
+        "records.read_study",
+        "link.indices",
+        "link.accepted",
+        "intake.review_tables"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "The exact lexicon and structured exclusion code lists were not supplied. Reviewed flags and scoped text are required."
+    },
+    {
+      "id": "time",
+      "location": "§2.3 L131-138",
+      "claim": "Follow index to first S1/S2 scar or complete closure, then follow healed site for a new crater. Death competes and administrative loss censors.",
+      "symbols": [
+        "records.ascertain",
+        "records.episodes",
+        "abstraction.healed",
+        "link.read_spans",
+        "link.excerpts"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Same-site review key, positive follow-up, lesion before death for same-day ties and 30.4375 days per month. No imputed outcome dates."
+    },
+    {
+      "id": "split",
+      "location": "§2.2 L122-129",
+      "claim": "Public 70/30 stratification by era and patient events. Expected 1149 and 493 from 1642.",
+      "symbols": [
+        "partition.split",
+        "partition.buckets",
+        "experiments.Cohorts.read",
+        "link.Anchor.era",
+        "records.read_study"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Largest remainders after flooring development count. Recurrence, healing alone, pre-healing death or censoring. Split identities unknown."
+    },
+    {
+      "id": "block",
+      "location": "§2.4 L140-152, Table 1",
+      "claim": "Extract stage, diameter, multiplicity, site, deformity, metaplasia, stigmata, folds and infection. Use clinical fields and treatments.",
+      "symbols": [
+        "abstraction.extract",
+        "abstraction.checked",
+        "summaries.distribution",
+        "link.prior_diagnosis",
+        "mimic_tables.assays",
+        "mimic_tables.Window.reviewed",
+        "mimic_tables.lab_observations",
+        "mimic_tables.bmi_observations",
+        "mimic_tables.baseline_values",
+        "mimic_tables.supplement_baseline"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Nine named endoscopic variables, 17 clinical and five treatment variables. The text calls the first block twelve and §2.11 gives 29 total. No extra covariates invented.",
+      "engineering_defaults": {
+        "prior_ulcer": "Suggest positive only for a previous 532.x or K26.x admission discharged before the new admission. Require review and leave absence unknown.",
+        "blood": "Latest eligible sample during the reviewed admission with both sample time and available storage time strictly before endoscopy. Use the start of the procedure day if time is unknown. Require a storage time when the column is supplied. Suppress conflicting simultaneous results. A reviewed crosswalk may replace the built-in dictionary.",
+        "itemids": {
+          "51222": "haemoglobin g/L",
+          "50862": "albumin g/L",
+          "50889": "crp mg/L",
+          "51301": "wbc 10^9/L",
+          "51265": "platelets 10^9/L",
+          "50912": "creatinine mg/dL"
+        },
+        "body_mass": "Latest OMR BMI dated strictly before the index date.",
+        "manual": "Retain supplied values. Require review of smoking, alcohol, NSAID or aspirin use, comorbidities, exclusions, treatment, ambiguous calendar era and actual follow-up."
+      }
+    },
+    {
+      "id": "therapy",
+      "location": "§2.4 L148-152, §2.5 L168-169",
+      "claim": "Thirty-day PPI coverage, eradication, cessation and drug withdrawal. Split counting intervals at changes.",
+      "symbols": [
+        "exposures.coverage",
+        "exposures.pdc_history",
+        "exposures.at_origin",
+        "exposures.split_rows",
+        "hazards.History.build",
+        "records.screen"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Prior completed nonoverlapping windows. Time coefficients are piecewise constant. Origin assessments hold exposure fixed and vary its coefficient.",
+      "engineering_defaults": "Use verified dispensing periods or externally reviewed PDC changes. Do not equate inpatient prescriptions with filled outpatient medication. Missing coverage remains unknown."
+    },
+    {
+      "id": "multiplicative",
+      "location": "§2.5 p5 L153-157",
+      "claim": "Cause-specific baseline multiplied by the exponential of the additive score, with Breslow cumulative increments.",
+      "symbols": [
+        "hazards.RiskSet.increments",
+        "fit.Solver.finish",
+        "incidence.Baseline.curves",
+        "likelihood_audit.unconstrained_risk_sets"
+      ],
+      "items": [
+        "equation_1"
+      ],
+      "status": "PASS",
+      "limits": "Unadjusted cause-specific competing death jumps. Separate post-healing risk set."
+    },
+    {
+      "id": "summands",
+      "location": "§2.5 p5 L157-164",
+      "claim": "Centred endoscopy and clinical terms, time-specific treatment, missingness and a single product of block sums per endpoint.",
+      "symbols": [
+        "hazards.Additive.forward",
+        "hazards.Additive.contributions",
+        "hazards.Additive.blocks",
+        "likelihood_audit.anatomical_effects"
+      ],
+      "items": [
+        "equation_2"
+      ],
+      "status": "PASS",
+      "limits": "Intercept fixed to zero for Cox identifiability. H. pylori follows §2.4 despite its treatment label in Table 6."
+    },
+    {
+      "id": "shape",
+      "location": "§2.5 L160-167",
+      "claim": "Monotone severity effects and opposite treatment directions for healing and recurrence.",
+      "symbols": [
+        "shapes.direction",
+        "shapes.spline_basis",
+        "shapes.make_shape",
+        "hazards.Additive.project",
+        "likelihood_audit.de_boor"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Integrated differences represented by sums of adjacent cubic B-spline basis columns. Centred contrasts for unordered or binary inputs. Constraints apply to main effects."
+    },
+    {
+      "id": "objective",
+      "location": "§2.5 L165-168",
+      "claim": "Cause-specific partial likelihood, per-feature group lasso and projected gradient updates.",
+      "symbols": [
+        "hazards.RiskSet.negative_log_likelihood",
+        "hazards.Additive.penalty",
+        "fit.Solver.step",
+        "likelihood_audit.inspect_fit"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Mean per target event. Breslow ties. Backtracking proximal step with group soft threshold."
+    },
+    {
+      "id": "selection",
+      "location": "§2.5 L165-172, §2.11 L244",
+      "claim": "Five-fold patient selection within development. Retain fitted parameters in validation.",
+      "symbols": [
+        "partition.folds",
+        "fit.tune",
+        "analysis.train_endpoint",
+        "analysis.Development.apply",
+        "protocol.settings"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Minimize mean held-fold partial loss over imputations. Study settings and engineering defaults are separate in code/study.yaml."
+    },
+    {
+      "id": "training_state",
+      "location": "§2.11 L244-245",
+      "claim": "Python 3.11, PyTorch and SciPy. Training state and reproducibility controls.",
+      "symbols": [
+        "protocol.set_seed",
+        "fit.Solver.signature",
+        "fit.Solver.save",
+        "fit.Solver.restore"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Seed, 64-bit precision, step count, step size, penalty grid and storage format are engineering choices."
+    },
+    {
+      "id": "aj",
+      "location": "§2.5 L169-172, Fig. 4 p14",
+      "claim": "Cumulative incidence by Aalen–Johansen, with observed diameter groups separated at 10 mm.",
+      "symbols": [
+        "incidence.product_integral",
+        "incidence.observed",
+        "summaries.diameter_curves",
+        "panels.incidence_plot"
+      ],
+      "items": [
+        "figure_4"
+      ],
+      "status": "PASS",
+      "limits": "If a fitted hazard jump sum exceeds one, distribute remaining probability proportionately. Diameter strata use measured values."
+    },
+    {
+      "id": "missing",
+      "location": "§2.6 L174-176",
+      "claim": "Twenty fully conditional imputations, outcomes and duration as auxiliaries, missing indicators and Rubin pooling.",
+      "symbols": [
+        "impute.fit_chain",
+        "impute.regress",
+        "impute.Chain.complete",
+        "impute.rubin",
+        "uncertainty.pooled_secondary",
+        "uncertainty.paired_imputations"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Predictive mean matching. Development outcomes enter only training conditionals. Held rows use frozen predictor-only equations. Rubin pooling for AUC, paired changes, Brier, risk, concordance and decision summaries. Calibration uses mean curves."
+    },
+    {
+      "id": "discrimination",
+      "location": "§2.7 L178-183",
+      "claim": "Antolini concordance and time-dependent AUC at 6, 12, 18, 24 and 36 months, with correlated DeLong comparisons at 12.",
+      "symbols": [
+        "discrimination.antolini",
+        "discrimination.Binary.horizon",
+        "discrimination.delong",
+        "calibration.performance"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Cumulative cases and all known noncases including deaths. Marginal IPCW and weighted placement covariance conditional on estimated weights. Half credit for ties."
+    },
+    {
+      "id": "calibration",
+      "location": "§2.7 L180-183, §3.6, Fig. 2 p13",
+      "claim": "Observed cumulative incidence, slope, calibration-in-the-large and decile ECE at 6, 12 and 24 months, IPCW Brier at 12.",
+      "symbols": [
+        "calibration.deciles",
+        "calibration.calibration_fit",
+        "calibration.calibration",
+        "discrimination.Binary.brier",
+        "panels.calibration_plot"
+      ],
+      "items": [
+        "figure_2"
+      ],
+      "status": "PASS",
+      "limits": "Weighted logit fit. Both offset intercept and observed minus predicted are recorded. Constant-risk slope stays undefined."
+    },
+    {
+      "id": "utility",
+      "location": "§2.7 L183-188, Fig. 3, Discussion L432-447",
+      "claim": "Net benefit from 0.05 through 0.40. Alert burden, missed recurrences, predictive values at 0.20 and reclassification versus clinical Cox.",
+      "symbols": [
+        "decisions.operating_point",
+        "decisions.decision_curve",
+        "decisions.reclassification",
+        "panels.decisions_plot",
+        "outcome_audit.reconcile_decision"
+      ],
+      "items": [
+        "figure_3"
+      ],
+      "status": "PASS",
+      "limits": "Grid step 0.01, continuous NRI, IDI, IPCW predictive values, raw flag count and paired resampling."
+    },
+    {
+      "id": "clinical",
+      "location": "§2.7 L189-193, Table 2 p9",
+      "claim": "Compare clinical Cox and endoscopy Cox with DeepSurv, DeepHit, random survival forest, boosted Cox and Royston–Parmar.",
+      "symbols": [
+        "benchmarks.benchmark",
+        "benchmarks.partial_model",
+        "benchmarks.deephit",
+        "benchmarks.forest",
+        "benchmarks.boosted",
+        "benchmarks.parametric",
+        "analysis.auxiliary_models",
+        "panels.model_rows"
+      ],
+      "items": [
+        "table_2"
+      ],
+      "status": "PASS",
+      "limits": "Architectures, bins and settings unreported. Origin predictors for comparators with separate imputation chains for restricted blocks. Clinical includes baseline therapy."
+    },
+    {
+      "id": "ph",
+      "location": "§2.7 L192-196, §3.6 L328",
+      "claim": "Check Schoenfeld residuals and interaction with a likelihood-ratio comparison.",
+      "symbols": [
+        "diagnostics.schoenfeld",
+        "diagnostics.interaction_gain",
+        "diagnostics.joint_interaction"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Rank-time trends of named terms and twice the log partial-likelihood change at penalized fits, averaged across draws and summed over both endpoints. Approximate two-df reference."
+    },
+    {
+      "id": "ablation",
+      "location": "§2.7 L194-196, §3.6 L324-328",
+      "claim": "Remove endoscopy, clinical, time-varying terms, constraints, indicators, interaction, H. pylori or metaplasia.",
+      "symbols": [
+        "shapes.Variant.fields",
+        "shapes.Variant.interaction",
+        "experiments.ablations"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Re-tune within development. Keep intensive regimen when removing dynamic exposures. Remove HP status and eradication together."
+    },
+    {
+      "id": "subgroups",
+      "location": "§2.7 L196-201, Discussion L456-467",
+      "claim": "Stratify by age, sex, infection, NSAID or aspirin, size, stage, deformity, smoking and 2008–2016 versus 2017–2022.",
+      "symbols": [
+        "diagnostics.strata",
+        "diagnostics.subgroup_results",
+        "design_review.design_review"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "First completed sample defines groups. Inverse-variance heterogeneity test of paired gains. Missingness by site is descriptive."
+    },
+    {
+      "id": "stress",
+      "location": "§2.7 L198-199",
+      "claim": "Randomly remove 30 or 60 percent of endoscopy or laboratory fields, or 40 or 60 percent jointly. Repeat imputation.",
+      "symbols": [
+        "diagnostics.stress_conditions",
+        "diagnostics.mask_fields",
+        "analysis.Development.stress"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Uniform sample of observed internal test cells without replacement, locked training conditionals."
+    },
+    {
+      "id": "sensitivity",
+      "location": "§2.7 L200-201, §4 L480-486",
+      "claim": "Fine–Gray, excluding deaths before healing, and excluding recurrences within 60 days of healing.",
+      "symbols": [
+        "diagnostics.fine_gray",
+        "diagnostics.sensitivity_cohorts",
+        "experiments.sensitivity_analysis"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Subdistribution uses origin predictors. Exclusions refit development and restrict the internal cohort."
+    },
+    {
+      "id": "sensitivity_unspecified",
+      "location": "§2.7 L200 and §3.6 L333",
+      "claim": "Four other analyses within the reported total of seven are unnamed.",
+      "symbols": [],
+      "items": [],
+      "status": "BLOCKED",
+      "limits": "Cannot reconstruct from the supplied text."
+    },
+    {
+      "id": "baseline",
+      "location": "§3.1, Table 1 p8 and Fig. 1 p9",
+      "claim": "Summarize four patient cohorts and count recurrences among healed patients.",
+      "symbols": [
+        "summaries.describe",
+        "panels.baseline_rows",
+        "panels.accrual",
+        "outcome_audit.reconcile_flow"
+      ],
+      "items": [
+        "table_1",
+        "figure_1"
+      ],
+      "status": "PASS",
+      "limits": "Observed baseline fields, cohort-level yield and follow-up quartiles. Vignettes do not add patients."
+    },
+    {
+      "id": "validation",
+      "location": "§2.1 L94-99, §3.3, Table 3 p10",
+      "claim": "Pooled and site-specific evaluation at sites A, B and C, without external refitting.",
+      "symbols": [
+        "analysis.regions",
+        "analysis.evaluate_locked",
+        "analysis.aggregate_results",
+        "uncertainty.transport_differences",
+        "records.read_study",
+        "experiments.Cohorts.read"
+      ],
+      "items": [
+        "table_3"
+      ],
+      "status": "PASS",
+      "limits": "Local centre field dictionaries were unavailable. Normalize the 2019–2024 external and 2025 silent cohorts separately. The study reader checks layers, site codes and unique pseudonyms. Identical people with different pseudonyms require prior reconciliation. No clinical external validation was performed."
+    },
+    {
+      "id": "prospective",
+      "location": "§2.8 and §3.4, Table 4 p11",
+      "claim": "Assess 12-month performance and summarize stored completeness, latency, five-minute availability and visible alerts.",
+      "symbols": [
+        "archive.silent_study",
+        "archive.align_operations",
+        "summaries.operation",
+        "panels.render",
+        "experiments.conduct"
+      ],
+      "items": [
+        "table_4"
+      ],
+      "status": "PASS",
+      "limits": "Offline records only. Separate archived index scores from origin-clock assessments. Post-healing follow-up can be shorter than 12 months. No extrapolation when unsupported."
+    },
+    {
+      "id": "readers",
+      "location": "§2.1 L107-112, §2.9, §3.5, Table 5 p12",
+      "claim": "Paired arms, model alone, trainee and consultant groups, timing, confidence, agreement, revisions and overrides.",
+      "symbols": [
+        "crossover.validate_pairs",
+        "crossover.design_balance",
+        "crossover.crossover",
+        "crossover.revisions",
+        "crossover.grouped_auc",
+        "panels.human_rows"
+      ],
+      "items": [
+        "table_5"
+      ],
+      "status": "PASS",
+      "limits": "Mean pairwise Cohen kappa, paired reader time differences, exact discordance test and case bootstrap. Arm order recorded, randomization cannot be authenticated."
+    },
+    {
+      "id": "features",
+      "location": "§2.10, §3.7, Table 6A p15",
+      "claim": "Exact named contributions, reconstruction R squared, absolute errors, top-five mass and 500 patient bootstrap refits with Kendall tau.",
+      "symbols": [
+        "explanations.contributions",
+        "explanations.explanation",
+        "explanations.contrasts",
+        "explanations.bootstrap_stability"
+      ],
+      "items": [
+        "table_6"
+      ],
+      "status": "PASS",
+      "limits": "Cycle through completed development sets. Importance by mean absolute term. Origin treatment contrasts. No individual cases exported. The PPI row is truncated on p15."
+    },
+    {
+      "id": "points",
+      "location": "§2.10 L229-231, Table 6B",
+      "claim": "Evaluate observed points in 0–24, 25–44, 45–64 and 65–142 strata.",
+      "symbols": [
+        "explanations.score_strata",
+        "archive.reviewed_points",
+        "explanations.rounded_terms"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Use reviewed totals if supplied. The separate exploratory scale normalizes rounded monotone contrasts to 142, with diameter midpoint and PDC grid defaults."
+    },
+    {
+      "id": "points_original",
+      "location": "§3.7 L357-361",
+      "claim": "Exact clinical knots, original point allocations and six case-level explanations.",
+      "symbols": [],
+      "items": [],
+      "status": "BLOCKED",
+      "limits": "Neither the released score sheet nor the original cases were provided."
+    },
+    {
+      "id": "targets",
+      "location": "§2.11 L232-245",
+      "claim": "Compare AUC with 0.75 and improvement over clinical Cox with 0.04. Use two-sided tests.",
+      "symbols": [
+        "uncertainty.paired_imputations",
+        "decisions.comparisons",
+        "crossover.crossover"
+      ],
+      "items": [],
+      "status": "PASS",
+      "limits": "Clinical Cox vignette scores and original sample-size correlation assumptions are unavailable. No power claim verified."
+    }
+  ]
+}

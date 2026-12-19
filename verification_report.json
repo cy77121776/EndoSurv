@@ -1,0 +1,165 @@
+{
+  "project": "Explainable survival learning from endoscopic findings and clinical records for predicting ulcer healing and recurrence in adults with painless duodenal ulcers",
+  "status": "PARTIALLY_VERIFIED",
+  "scope": "Source and input checks for the distributed code. No clinical training results, patient-level records or fitted parameters are distributed.",
+  "source_review": [
+    {
+      "check": "Manuscript identity and method inventory",
+      "status": "PASS",
+      "evidence": {
+        "pdf_sha256": "c3f3503a3d79d68f825546247af8ae77d73fb81114b81c0f9f73a01c4b02535c",
+        "pages": 23,
+        "claim_entries": 32,
+        "mapped_items": [
+          "source",
+          "eligibility",
+          "time",
+          "split",
+          "block",
+          "therapy",
+          "multiplicative",
+          "summands",
+          "shape",
+          "objective",
+          "selection",
+          "training_state",
+          "aj",
+          "missing",
+          "discrimination",
+          "calibration",
+          "utility",
+          "clinical",
+          "ph",
+          "ablation",
+          "subgroups",
+          "stress",
+          "sensitivity",
+          "baseline",
+          "validation",
+          "prospective",
+          "readers",
+          "features",
+          "points",
+          "targets"
+        ],
+        "unavailable_items": [
+          "sensitivity_unspecified",
+          "points_original"
+        ]
+      }
+    },
+    {
+      "check": "Equation, table and figure references",
+      "status": "PASS",
+      "evidence": "Both numbered equations, six tables and four figures have resolvable symbol references. The manifest indexes definitions with line ranges. No numbered algorithm or relevant supplement was identified."
+    },
+    {
+      "check": "PhysioNet landing pages",
+      "status": "PASS",
+      "evidence": "Both pages were opened and matched to the title, version, DOI and credentialed license in study_record.json. Access to restricted files was not tested."
+    },
+    {
+      "check": "Equivalence to author software",
+      "status": "BLOCKED",
+      "reason": "Section 7 offers source by request. The original analysis, review lexicon, split indices, scoring sheet and numeric files were unavailable."
+    },
+    {
+      "check": "Exact field inventory and unnamed sensitivities",
+      "status": "BLOCKED",
+      "reason": "The named endoscopy fields total nine. Sections 2.4 and 2.11 give incompatible counts. Only three of the seven sensitivity designs were identifiable."
+    }
+  ],
+  "execution": [
+    {
+      "check": "Public hospital table inventory",
+      "status": "PASS",
+      "evidence": {
+        "source": "PhysioNet MIMIC-IV public subset of 100 patients, release 2.2, hospital tables",
+        "use": "Table compatibility only. The study used separate credentialed releases.",
+        "checksums_verified": 22,
+        "reference": "PhysioNet SHA256SUMS.txt",
+        "comparison": "The hospital inventory agreed with the prior independent SQL aggregation. Counts describe coded candidates only.",
+        "observed": {
+          "coded_encounters": 6,
+          "coded_subjects": 5,
+          "encounters_with_candidate_procedure": 6,
+          "single_date_adult_subjects": 5,
+          "procedures_for_coded_subjects": 8,
+          "subjects_with_baseline_measurements": 4,
+          "available_albumin": 2,
+          "available_bmi": 2,
+          "available_creatinine": 3,
+          "available_haemoglobin": 3,
+          "available_platelets": 3,
+          "available_wbc": 3
+        }
+      }
+    },
+    {
+      "check": "Survival and censoring arithmetic",
+      "status": "PASS",
+      "evidence": "Applied both product calculations to positive admission durations and recorded discharge outcomes in the public subset. Independently enumerated risk sets agreed to within 1e-12. This calculation does not evaluate ulcer outcomes."
+    },
+    {
+      "check": "Protocol settings",
+      "status": "PASS",
+      "evidence": "Loaded the reported fold count, number of imputations and stability refits. The configuration accepted a seed override and rejected a change to the reported fold count."
+    },
+    {
+      "check": "Manuscript cohorts",
+      "status": "BLOCKED",
+      "reason": "The linked MIMIC-IV 3.1 and MIMIC-IV-Note 2.2 records, private centre data and reader assessments were unavailable."
+    },
+    {
+      "check": "Study-scale model selection and clinical outcomes",
+      "status": "BLOCKED",
+      "reason": "The full source cohorts and original patient partitions are required."
+    },
+    {
+      "check": "Container build",
+      "status": "BLOCKED",
+      "reason": "Docker was unavailable at the time of the build check."
+    },
+    {
+      "check": "Distributed training",
+      "status": "NOT_RUN",
+      "reason": "Single-process source checks only."
+    }
+  ],
+  "prior_checks": [
+    {
+      "check": "Nonclinical training mechanics before cleanup",
+      "status": "PASS",
+      "evidence": "Prior checks covered both time origins, forward evaluation, loss, derivatives, parameter updates and restoration. No patient data were used to fit these models. These checks do not establish clinical performance."
+    }
+  ],
+  "review_checks": [
+    {
+      "check": "Source and documentation",
+      "status": "PASS",
+      "evidence": {
+        "package_lines": 5054,
+        "modules": 31,
+        "mapped_claims": 32,
+        "data_pages": 2,
+        "line_rule": "Python tokens excluding blank lines, comments and delimiter-only lines"
+      }
+    },
+    {
+      "check": "Static analysis",
+      "status": "PASS",
+      "evidence": [
+        "ruff check .",
+        "isort --check-only .",
+        "black --check .",
+        "mypy --strict endosurv"
+      ]
+    },
+    {
+      "check": "Distribution integrity",
+      "status": "PASS",
+      "evidence": "Reviewed module reachability, repeated source sequences, method references, local document links and source layout. File digests are recorded in integrity_manifest.json."
+    }
+  ],
+  "limits": "This report concerns implementation checks. Clinical validation requires the original study sources and adjudicated outcomes."
+}

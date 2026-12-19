@@ -1,0 +1,13 @@
+repos:
+  - repo: local
+    hooks:
+      - id: lint
+        name: Lint study modules
+        entry: ruff check .
+        language: system
+        pass_filenames: false
+      - id: strict
+        name: Check types
+        entry: mypy --strict endosurv
+        language: system
+        pass_filenames: false

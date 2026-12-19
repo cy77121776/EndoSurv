@@ -1,0 +1,16 @@
+[tool.black]
+line-length = 110
+target-version = ["py311"]
+[tool.isort]
+profile = "black"
+line_length = 110
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+[tool.mypy]
+strict = true
+python_version = "3.11"
+[[tool.mypy.overrides]]
+module = ["scipy.*","sksurv.*","sklearn.*","matplotlib.*"]
+ignore_missing_imports = true
+

@@ -1,0 +1,28 @@
+reported:
+  folds: 5
+  imputations: 20
+  stability_refits: 500
+  development_fraction: 0.70
+  pdc_days: 30
+  auc_months: [6, 12, 18, 24, 36]
+  calibration_months: [6, 12, 24]
+  threshold: 0.20
+  target_auc: 0.75
+  meaningful_difference: 0.04
+engineering_defaults:
+  seed: 7391
+  iterations: 160
+  learning_rate: 0.12
+  penalties: [0.0005, 0.002, 0.008, 0.032]
+  interior_quantiles: [0.25, 0.50, 0.75]
+  treatment_breaks_months: [3, 6, 12, 24]
+  imputation_sweeps: 6
+  donors: 5
+  days_per_month: 30.4375
+  uncertainty_resamples: 300
+  comparator_epochs: 100
+  hidden_width: 32
+  comparator_rate: 0.003
+  trees: 150
+  max_depth: 4
+  precision: float64

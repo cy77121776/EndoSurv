@@ -1,0 +1,8 @@
+__pycache__/
+.*_cache/
+*.pt
+*.csv
+*.gz
+*.npz
+*.log
+runs/

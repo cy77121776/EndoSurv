@@ -1,0 +1,1864 @@
+{
+  "algorithm": "SHA-256",
+  "manifest_excludes_itself": true,
+  "files": [
+    {
+      "relative": "LICENSE",
+      "sha256": "be361ef4ccac5b085969850dca012d9f571a53b498536543859a5c2609e09001",
+      "size": 1654,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "README.md",
+      "sha256": "604c58a0da5b3e26f3e7fb06e030a77326a5fd86b9323b607f1c15d55a4243f9",
+      "size": 5823,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "claim_to_code.json",
+      "sha256": "a238ed4b1dc3e86a6f72511c1e68e11c167e2094af734e3e77688129c10915db",
+      "size": 21394,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/.gitignore",
+      "sha256": "e3a77f09f162f4f04f2403581179bdd71933f954b6b8c979305449d70debfffc",
+      "size": 57,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/.pre-commit-config.yaml",
+      "sha256": "8bf4bbea6171fbc6045b7151704b7a30bf22c9b415e807ed30b172938dce4eaf",
+      "size": 305,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/Dockerfile",
+      "sha256": "416f92d61db4d8c8f8140dc4628b2978eff5f4bb086499ac69a35e8363bf9601",
+      "size": 339,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/endosurv/__init__.py",
+      "sha256": "32987d0d5daffe6ef8b2e6ff49a9e6242c2d3e9555bf65779359f19b9bd08261",
+      "size": 182,
+      "effective_python_lines": 8
+    },
+    {
+      "relative": "code/endosurv/abstraction.py",
+      "sha256": "c81d246a9cadb52d121b879b6205482c2d6ea157db8966692ad1df1c990350b6",
+      "size": 5833,
+      "effective_python_lines": 132
+    },
+    {
+      "relative": "code/endosurv/analysis.py",
+      "sha256": "f298fe738a8a499b73017b780e75424acd32f74bea36a2b8465e2656d980e1be",
+      "size": 11049,
+      "effective_python_lines": 224
+    },
+    {
+      "relative": "code/endosurv/archive.py",
+      "sha256": "c586d86d0d1cc8520c31158a3cee2b54d6d2a31e4f6b093f36dc92c4c78d68d8",
+      "size": 7945,
+      "effective_python_lines": 163
+    },
+    {
+      "relative": "code/endosurv/benchmarks.py",
+      "sha256": "c7d37cfb322892f7a055a3043572b0c6b55b259625dd6b79556e54007dbb9d80",
+      "size": 10393,
+      "effective_python_lines": 225
+    },
+    {
+      "relative": "code/endosurv/calibration.py",
+      "sha256": "9485eeb12f9dfa3288fc239f4bff193aa31b92f2492f83649d22923fb9b78d59",
+      "size": 3962,
+      "effective_python_lines": 95
+    },
+    {
+      "relative": "code/endosurv/crossover.py",
+      "sha256": "a8332a4eff01f7fca67a7bef75c18d609abed6d0ee993c1c16ddf0b13e439cd3",
+      "size": 11263,
+      "effective_python_lines": 240
+    },
+    {
+      "relative": "code/endosurv/decisions.py",
+      "sha256": "d2e9c8ee584978701fc321778afad9e2812e08ac423254505f3bab63fdced60d",
+      "size": 3926,
+      "effective_python_lines": 94
+    },
+    {
+      "relative": "code/endosurv/design_review.py",
+      "sha256": "331dd188d2ec0e9eeef88f7a522a1306923cc4277c663f8bc22a466da6f137bb",
+      "size": 9785,
+      "effective_python_lines": 212
+    },
+    {
+      "relative": "code/endosurv/diagnostics.py",
+      "sha256": "36434fd8b49798182ef9eba42d261929b9f2251cdef9051a08a60dc08e5023da",
+      "size": 8514,
+      "effective_python_lines": 180
+    },
+    {
+      "relative": "code/endosurv/discrimination.py",
+      "sha256": "395656da989d29708d53d6761c3d2381e707fde743a76a32124a575bc865d8c4",
+      "size": 6527,
+      "effective_python_lines": 147
+    },
+    {
+      "relative": "code/endosurv/experiments.py",
+      "sha256": "ecd6a8c714591aa613eed64b6c292bbc96f561926bc406cbf571dd122534dc6c",
+      "size": 10828,
+      "effective_python_lines": 233
+    },
+    {
+      "relative": "code/endosurv/explanations.py",
+      "sha256": "f674b753e5c3f2ff7881ad535729a33958ad46411e2efd1a931d26539bb0d4b4",
+      "size": 9566,
+      "effective_python_lines": 210
+    },
+    {
+      "relative": "code/endosurv/exposures.py",
+      "sha256": "dc882869d436648a44dcbba4d3f13bd6efee78b5752214f3e694cb3b92f7a617",
+      "size": 3324,
+      "effective_python_lines": 87
+    },
+    {
+      "relative": "code/endosurv/fit.py",
+      "sha256": "f2cfaf0e4f6caaee7c037d0f98b37b3eca08affe30f52c0b0028e92004697a4c",
+      "size": 7668,
+      "effective_python_lines": 167
+    },
+    {
+      "relative": "code/endosurv/hazards.py",
+      "sha256": "bf829e5e2fbbce42c986bf99fb36b7212f0e79d31b156df754bd2257e11e1216",
+      "size": 8048,
+      "effective_python_lines": 178
+    },
+    {
+      "relative": "code/endosurv/impute.py",
+      "sha256": "d33c048e85e36a90b7bfd0a2471006e0d571bab361423ade531064f5dfd4a606",
+      "size": 7253,
+      "effective_python_lines": 160
+    },
+    {
+      "relative": "code/endosurv/incidence.py",
+      "sha256": "7896ac2a4ea39aeeb1881a5b22080e8a70271a178a522f6fb95d4fabf72ab5e2",
+      "size": 3869,
+      "effective_python_lines": 78
+    },
+    {
+      "relative": "code/endosurv/intake.py",
+      "sha256": "d78845ba4dea5b95cc942dd2ecae1a712a270c058985236edc3954e22a32f751",
+      "size": 7024,
+      "effective_python_lines": 157
+    },
+    {
+      "relative": "code/endosurv/integrity.py",
+      "sha256": "52f34c5205cda76e44327a1484a9466bc5474069b10df12aa256a46032569391",
+      "size": 9972,
+      "effective_python_lines": 222
+    },
+    {
+      "relative": "code/endosurv/likelihood_audit.py",
+      "sha256": "1741fd969bed54ade41a5ee8a482a76514d2d79d57784174b33aacdb3919b61d",
+      "size": 8070,
+      "effective_python_lines": 176
+    },
+    {
+      "relative": "code/endosurv/link.py",
+      "sha256": "264f5251d84c602db72810be98bf59f8569887ea7401374373dfc92cf9193e76",
+      "size": 14730,
+      "effective_python_lines": 305
+    },
+    {
+      "relative": "code/endosurv/mimic_tables.py",
+      "sha256": "09b7f41b9a602d8d8eb58a8a4dbdc4036900aae95b4523884b4445beceea4b85",
+      "size": 9219,
+      "effective_python_lines": 202
+    },
+    {
+      "relative": "code/endosurv/outcome_audit.py",
+      "sha256": "133b459e1bc4539f0da8a4e180e3436fd40bffc4c817399716058fdbaa0e0a85",
+      "size": 11321,
+      "effective_python_lines": 206
+    },
+    {
+      "relative": "code/endosurv/panels.py",
+      "sha256": "8f11d0575425d04f0daeba3fda151b40c5454306920888ba30a688c959bf84f0",
+      "size": 9549,
+      "effective_python_lines": 198
+    },
+    {
+      "relative": "code/endosurv/partition.py",
+      "sha256": "c9a9a98c70ac4ad3348275f1f5c79780aac8e13af32fc1c26a281086665f2f22",
+      "size": 2184,
+      "effective_python_lines": 47
+    },
+    {
+      "relative": "code/endosurv/protocol.py",
+      "sha256": "c666d1ae17072d058a2982fe03e2b7ce22806682c98a16e86747e3521be52299",
+      "size": 3766,
+      "effective_python_lines": 97
+    },
+    {
+      "relative": "code/endosurv/records.py",
+      "sha256": "d86df4c3a30ed1c6c7d07c89c42af2292c34af41c9ea3da08b9d20f4393d633a",
+      "size": 10657,
+      "effective_python_lines": 263
+    },
+    {
+      "relative": "code/endosurv/shapes.py",
+      "sha256": "a45436ad9220b8672f1852e17f830d8b19cfab1a71c6142d31fa8b30dfcded59",
+      "size": 4483,
+      "effective_python_lines": 100
+    },
+    {
+      "relative": "code/endosurv/summaries.py",
+      "sha256": "bce5acbe6741bd0ad38357e3908279a8f61021c0e7f8a3c2e66415ac424e33d5",
+      "size": 5532,
+      "effective_python_lines": 124
+    },
+    {
+      "relative": "code/endosurv/uncertainty.py",
+      "sha256": "388595f6cc4c6d3121e887b3f33a287a6ae8560bbaf69cc52e6dfd790c7b44d7",
+      "size": 5980,
+      "effective_python_lines": 124
+    },
+    {
+      "relative": "code/environment.yml",
+      "sha256": "936f67e9b2a175a8a0986f1f64cd7299f4193161e44ba7ed2509e55ca372492a",
+      "size": 90,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/pyproject.toml",
+      "sha256": "3e59b4ff2236b99d513b170c7bf858f40f1f90ba5ddb68de20002366c175e354",
+      "size": 326,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/requirements.txt",
+      "sha256": "c2774a80ad58eeaac246d00ae32a143fa42e5722b7e03878a79cc153564435c0",
+      "size": 152,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/review-tools.txt",
+      "sha256": "16c57ca4f67b5aece349267c95bbe03f701861c439c68bd05caca667cfb40046",
+      "size": 54,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "code/study.yaml",
+      "sha256": "a5809db13aaf5844e62280102f1ef1174d71c4be482ec794a117fc356b24c608",
+      "size": 651,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "dataset_urls.txt",
+      "sha256": "132660cd5d9e433790711682f4f7c450867e771fa0779ed47af7d14557e1c1a2",
+      "size": 92,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "study_record.json",
+      "sha256": "001c9d3a9eb0780efcdc4e9be8cc801de70d5aa8b041b38694be80b488d220be",
+      "size": 3140,
+      "effective_python_lines": 0
+    },
+    {
+      "relative": "verification_report.json",
+      "sha256": "1c818f132811a00952637bfd3fc0f42702031ba7b9111cc274323bb59ffbc7bf",
+      "size": 6187,
+      "effective_python_lines": 0
+    }
+  ],
+  "line_count_rule": "Python tokens excluding blank lines, comments and delimiter-only lines",
+  "effective_python_lines": 5054,
+  "package_lines": 5054,
+  "resolved_claims": 32,
+  "dataset_pages": 2,
+  "module_dependencies": {
+    "__init__": [],
+    "abstraction": [],
+    "analysis": [
+      "__init__",
+      "benchmarks",
+      "calibration",
+      "decisions",
+      "diagnostics",
+      "discrimination",
+      "explanations",
+      "fit",
+      "impute",
+      "incidence",
+      "likelihood_audit",
+      "protocol",
+      "records",
+      "shapes",
+      "uncertainty"
+    ],
+    "archive": [
+      "__init__",
+      "calibration",
+      "decisions",
+      "discrimination",
+      "explanations",
+      "impute",
+      "protocol",
+      "records"
+    ],
+    "benchmarks": [
+      "abstraction",
+      "hazards",
+      "impute",
+      "incidence",
+      "protocol"
+    ],
+    "calibration": [
+      "discrimination",
+      "impute",
+      "incidence",
+      "protocol"
+    ],
+    "crossover": [
+      "decisions",
+      "discrimination",
+      "impute",
+      "protocol",
+      "records",
+      "summaries"
+    ],
+    "decisions": [
+      "discrimination",
+      "impute",
+      "protocol"
+    ],
+    "design_review": [
+      "__init__",
+      "abstraction",
+      "decisions",
+      "discrimination",
+      "impute",
+      "protocol",
+      "records"
+    ],
+    "diagnostics": [
+      "__init__",
+      "abstraction",
+      "benchmarks",
+      "discrimination",
+      "fit",
+      "hazards",
+      "impute",
+      "incidence",
+      "protocol",
+      "records",
+      "shapes"
+    ],
+    "discrimination": [
+      "impute",
+      "incidence"
+    ],
+    "experiments": [
+      "__init__",
+      "analysis",
+      "archive",
+      "crossover",
+      "design_review",
+      "diagnostics",
+      "intake",
+      "link",
+      "outcome_audit",
+      "panels",
+      "partition",
+      "protocol",
+      "records",
+      "shapes",
+      "summaries"
+    ],
+    "explanations": [
+      "__init__",
+      "discrimination",
+      "fit",
+      "hazards",
+      "impute",
+      "incidence",
+      "protocol",
+      "shapes"
+    ],
+    "exposures": [
+      "abstraction"
+    ],
+    "fit": [
+      "__init__",
+      "hazards",
+      "impute",
+      "incidence",
+      "partition",
+      "protocol",
+      "records",
+      "shapes"
+    ],
+    "hazards": [
+      "abstraction",
+      "exposures",
+      "impute",
+      "protocol",
+      "shapes"
+    ],
+    "impute": [
+      "abstraction",
+      "protocol",
+      "records"
+    ],
+    "incidence": [
+      "impute"
+    ],
+    "intake": [
+      "link",
+      "mimic_tables",
+      "records"
+    ],
+    "integrity": [],
+    "likelihood_audit": [
+      "__init__",
+      "abstraction",
+      "fit",
+      "impute",
+      "protocol",
+      "shapes"
+    ],
+    "link": [
+      "abstraction",
+      "mimic_tables",
+      "records"
+    ],
+    "mimic_tables": [
+      "abstraction",
+      "records"
+    ],
+    "outcome_audit": [
+      "__init__"
+    ],
+    "panels": [
+      "__init__"
+    ],
+    "partition": [
+      "records"
+    ],
+    "protocol": [],
+    "records": [
+      "__init__",
+      "abstraction",
+      "exposures",
+      "protocol"
+    ],
+    "shapes": [
+      "__init__",
+      "abstraction",
+      "impute",
+      "protocol"
+    ],
+    "summaries": [
+      "__init__",
+      "abstraction",
+      "decisions",
+      "impute",
+      "incidence",
+      "protocol",
+      "records"
+    ],
+    "uncertainty": [
+      "discrimination",
+      "impute",
+      "incidence"
+    ]
+  },
+  "definitions": {
+    "__init__.Clock": [
+      4,
+      6
+    ],
+    "__init__.Status": [
+      9,
+      12
+    ],
+    "abstraction.asserted": [
+      62,
+      74
+    ],
+    "abstraction.checked": [
+      43,
+      54
+    ],
+    "abstraction.crater": [
+      83,
+      87
+    ],
+    "abstraction.dimensions": [
+      109,
+      115
+    ],
+    "abstraction.duodenal": [
+      97,
+      101
+    ],
+    "abstraction.extract": [
+      133,
+      172
+    ],
+    "abstraction.healed": [
+      90,
+      94
+    ],
+    "abstraction.locations": [
+      118,
+      122
+    ],
+    "abstraction.normalize": [
+      57,
+      59
+    ],
+    "abstraction.polarity": [
+      125,
+      130
+    ],
+    "abstraction.symptomatic": [
+      77,
+      80
+    ],
+    "abstraction.unique_level": [
+      104,
+      106
+    ],
+    "analysis.Development": [
+      34,
+      79
+    ],
+    "analysis.Development.apply": [
+      43,
+      50
+    ],
+    "analysis.Development.curves": [
+      52,
+      53
+    ],
+    "analysis.Development.details": [
+      55,
+      69
+    ],
+    "analysis.Development.stress": [
+      71,
+      79
+    ],
+    "analysis.aggregate_results": [
+      167,
+      208
+    ],
+    "analysis.auxiliary_models": [
+      132,
+      152
+    ],
+    "analysis.development_diagnostics": [
+      232,
+      238
+    ],
+    "analysis.evaluate_locked": [
+      241,
+      259
+    ],
+    "analysis.explanation_analysis": [
+      211,
+      229
+    ],
+    "analysis.performance_pool": [
+      123,
+      129
+    ],
+    "analysis.pooled_auc": [
+      114,
+      120
+    ],
+    "analysis.regions": [
+      155,
+      164
+    ],
+    "analysis.train_endpoint": [
+      82,
+      111
+    ],
+    "archive.Archived": [
+      20,
+      38
+    ],
+    "archive.Archived.validate": [
+      28,
+      38
+    ],
+    "archive.align_operations": [
+      63,
+      74
+    ],
+    "archive.archive_contrasts": [
+      109,
+      130
+    ],
+    "archive.archive_performance": [
+      77,
+      106
+    ],
+    "archive.archived_scores": [
+      41,
+      60
+    ],
+    "archive.reviewed_points": [
+      155,
+      183
+    ],
+    "archive.silent_study": [
+      133,
+      152
+    ],
+    "benchmarks.Comparator": [
+      19,
+      36
+    ],
+    "benchmarks.Comparator.fields": [
+      28,
+      33
+    ],
+    "benchmarks.Comparator.prospective": [
+      35,
+      36
+    ],
+    "benchmarks.Design": [
+      51,
+      90
+    ],
+    "benchmarks.Design.build": [
+      58,
+      69
+    ],
+    "benchmarks.Design.mortality": [
+      74,
+      76
+    ],
+    "benchmarks.Design.risk": [
+      71,
+      72
+    ],
+    "benchmarks.Design.with_cox": [
+      78,
+      81
+    ],
+    "benchmarks.Design.with_jumps": [
+      83,
+      90
+    ],
+    "benchmarks.NaturalSpline": [
+      201,
+      218
+    ],
+    "benchmarks.NaturalSpline.fit": [
+      205,
+      210
+    ],
+    "benchmarks.NaturalSpline.matrices": [
+      212,
+      218
+    ],
+    "benchmarks.benchmark": [
+      255,
+      269
+    ],
+    "benchmarks.boosted": [
+      137,
+      152
+    ],
+    "benchmarks.deephit": [
+      182,
+      197
+    ],
+    "benchmarks.expanded": [
+      39,
+      47
+    ],
+    "benchmarks.forest": [
+      119,
+      134
+    ],
+    "benchmarks.hit_mass": [
+      155,
+      156
+    ],
+    "benchmarks.hit_objective": [
+      159,
+      179
+    ],
+    "benchmarks.network": [
+      93,
+      100
+    ],
+    "benchmarks.parametric": [
+      221,
+      252
+    ],
+    "benchmarks.partial_model": [
+      103,
+      116
+    ],
+    "calibration.Bin": [
+      15,
+      20
+    ],
+    "calibration.calibration": [
+      70,
+      85
+    ],
+    "calibration.calibration_fit": [
+      42,
+      67
+    ],
+    "calibration.deciles": [
+      23,
+      39
+    ],
+    "calibration.performance": [
+      88,
+      116
+    ],
+    "crossover.Pair": [
+      33,
+      42
+    ],
+    "crossover.Rating": [
+      19,
+      29
+    ],
+    "crossover.Rating.__post_init__": [
+      25,
+      29
+    ],
+    "crossover.agreement": [
+      110,
+      118
+    ],
+    "crossover.assessment": [
+      137,
+      150
+    ],
+    "crossover.crossover": [
+      241,
+      282
+    ],
+    "crossover.design_balance": [
+      203,
+      238
+    ],
+    "crossover.grouped_auc": [
+      178,
+      200
+    ],
+    "crossover.kappa": [
+      100,
+      107
+    ],
+    "crossover.paired_times": [
+      121,
+      134
+    ],
+    "crossover.read_pairs": [
+      45,
+      73
+    ],
+    "crossover.revisions": [
+      153,
+      175
+    ],
+    "crossover.validate_pairs": [
+      76,
+      97
+    ],
+    "decisions.Classification": [
+      16,
+      28
+    ],
+    "decisions.comparisons": [
+      101,
+      117
+    ],
+    "decisions.decision_curve": [
+      67,
+      68
+    ],
+    "decisions.improvements": [
+      71,
+      82
+    ],
+    "decisions.operating_point": [
+      31,
+      64
+    ],
+    "decisions.ratio": [
+      11,
+      12
+    ],
+    "decisions.reclassification": [
+      85,
+      98
+    ],
+    "design_review.Support": [
+      20,
+      28
+    ],
+    "design_review.binary_difference": [
+      67,
+      73
+    ],
+    "design_review.continuous_difference": [
+      76,
+      83
+    ],
+    "design_review.design_review": [
+      223,
+      248
+    ],
+    "design_review.field_shift": [
+      86,
+      106
+    ],
+    "design_review.follow_up": [
+      157,
+      185
+    ],
+    "design_review.history_support": [
+      125,
+      154
+    ],
+    "design_review.missing_by_event": [
+      109,
+      122
+    ],
+    "design_review.missingness_patterns": [
+      42,
+      64
+    ],
+    "design_review.review_origin": [
+      188,
+      215
+    ],
+    "design_review.stratification_profile": [
+      218,
+      220
+    ],
+    "design_review.support": [
+      31,
+      39
+    ],
+    "diagnostics.fine_gray": [
+      24,
+      56
+    ],
+    "diagnostics.interaction_gain": [
+      95,
+      104
+    ],
+    "diagnostics.joint_interaction": [
+      107,
+      116
+    ],
+    "diagnostics.mask_fields": [
+      128,
+      142
+    ],
+    "diagnostics.schoenfeld": [
+      59,
+      92
+    ],
+    "diagnostics.sensitivity_cohorts": [
+      145,
+      153
+    ],
+    "diagnostics.strata": [
+      156,
+      178
+    ],
+    "diagnostics.stress_conditions": [
+      119,
+      125
+    ],
+    "diagnostics.subgroup_results": [
+      181,
+      210
+    ],
+    "discrimination.Binary": [
+      29,
+      64
+    ],
+    "discrimination.Binary.brier": [
+      59,
+      61
+    ],
+    "discrimination.Binary.groups": [
+      52,
+      57
+    ],
+    "discrimination.Binary.horizon": [
+      34,
+      50
+    ],
+    "discrimination.Binary.subset": [
+      63,
+      64
+    ],
+    "discrimination.Censoring": [
+      12,
+      25
+    ],
+    "discrimination.Censoring.fit": [
+      17,
+      21
+    ],
+    "discrimination.Censoring.probability": [
+      23,
+      25
+    ],
+    "discrimination.Estimate": [
+      110,
+      115
+    ],
+    "discrimination.antolini": [
+      94,
+      106
+    ],
+    "discrimination.auc": [
+      87,
+      91
+    ],
+    "discrimination.delong": [
+      136,
+      155
+    ],
+    "discrimination.estimable": [
+      158,
+      161
+    ],
+    "discrimination.interval": [
+      118,
+      124
+    ],
+    "discrimination.mean_variance": [
+      127,
+      133
+    ],
+    "discrimination.placements": [
+      78,
+      84
+    ],
+    "discrimination.resample": [
+      164,
+      182
+    ],
+    "discrimination.validate": [
+      67,
+      75
+    ],
+    "experiments.Cohorts": [
+      31,
+      67
+    ],
+    "experiments.Cohorts.baseline": [
+      61,
+      67
+    ],
+    "experiments.Cohorts.read": [
+      39,
+      56
+    ],
+    "experiments.Cohorts.validation": [
+      58,
+      59
+    ],
+    "experiments.ablations": [
+      85,
+      100
+    ],
+    "experiments.conduct": [
+      130,
+      194
+    ],
+    "experiments.is_leader": [
+      126,
+      127
+    ],
+    "experiments.main": [
+      230,
+      263
+    ],
+    "experiments.parser": [
+      197,
+      227
+    ],
+    "experiments.sensitivity_analysis": [
+      103,
+      123
+    ],
+    "experiments.write_result": [
+      70,
+      82
+    ],
+    "explanations.PointsTerm": [
+      166,
+      173
+    ],
+    "explanations.PointsTerm.assign": [
+      171,
+      173
+    ],
+    "explanations.bootstrap_stability": [
+      117,
+      162
+    ],
+    "explanations.contrasts": [
+      82,
+      114
+    ],
+    "explanations.contributions": [
+      32,
+      35
+    ],
+    "explanations.explanation": [
+      60,
+      79
+    ],
+    "explanations.fidelity": [
+      19,
+      29
+    ],
+    "explanations.local_summary": [
+      38,
+      57
+    ],
+    "explanations.points_analysis": [
+      236,
+      242
+    ],
+    "explanations.rounded_terms": [
+      176,
+      211
+    ],
+    "explanations.score_strata": [
+      214,
+      233
+    ],
+    "exposures.Change": [
+      10,
+      18
+    ],
+    "exposures.Change.__post_init__": [
+      15,
+      18
+    ],
+    "exposures.Interval": [
+      66,
+      72
+    ],
+    "exposures.at_origin": [
+      56,
+      62
+    ],
+    "exposures.coverage": [
+      21,
+      30
+    ],
+    "exposures.pdc_history": [
+      33,
+      43
+    ],
+    "exposures.schedule": [
+      46,
+      53
+    ],
+    "exposures.split_rows": [
+      75,
+      103
+    ],
+    "fit.Fitted": [
+      22,
+      30
+    ],
+    "fit.Fitted.assess": [
+      28,
+      30
+    ],
+    "fit.Selection": [
+      164,
+      167
+    ],
+    "fit.Solver": [
+      33,
+      152
+    ],
+    "fit.Solver.__init__": [
+      34,
+      47
+    ],
+    "fit.Solver.finish": [
+      103,
+      112
+    ],
+    "fit.Solver.objective": [
+      72,
+      73
+    ],
+    "fit.Solver.restore": [
+      139,
+      152
+    ],
+    "fit.Solver.save": [
+      114,
+      137
+    ],
+    "fit.Solver.signature": [
+      49,
+      66
+    ],
+    "fit.Solver.smooth": [
+      68,
+      70
+    ],
+    "fit.Solver.step": [
+      75,
+      101
+    ],
+    "fit.tune": [
+      170,
+      188
+    ],
+    "fit.validation_loss": [
+      155,
+      160
+    ],
+    "hazards.Additive": [
+      69,
+      139
+    ],
+    "hazards.Additive.__init__": [
+      73,
+      90
+    ],
+    "hazards.Additive.blocks": [
+      101,
+      104
+    ],
+    "hazards.Additive.contributions": [
+      106,
+      112
+    ],
+    "hazards.Additive.forward": [
+      114,
+      120
+    ],
+    "hazards.Additive.parts": [
+      92,
+      99
+    ],
+    "hazards.Additive.penalty": [
+      122,
+      124
+    ],
+    "hazards.Additive.project": [
+      127,
+      136
+    ],
+    "hazards.Additive.scores": [
+      138,
+      139
+    ],
+    "hazards.History": [
+      36,
+      66
+    ],
+    "hazards.History.build": [
+      43,
+      66
+    ],
+    "hazards.Inputs": [
+      16,
+      32
+    ],
+    "hazards.Inputs.origin": [
+      24,
+      32
+    ],
+    "hazards.RiskSet": [
+      163,
+      213
+    ],
+    "hazards.RiskSet.build": [
+      171,
+      180
+    ],
+    "hazards.RiskSet.increments": [
+      209,
+      213
+    ],
+    "hazards.RiskSet.log_denominator": [
+      189,
+      200
+    ],
+    "hazards.RiskSet.negative_log_likelihood": [
+      202,
+      207
+    ],
+    "hazards.RiskSet.sums": [
+      182,
+      187
+    ],
+    "hazards.relative_risk": [
+      142,
+      159
+    ],
+    "impute.Chain": [
+      103,
+      120
+    ],
+    "impute.Chain.complete": [
+      110,
+      120
+    ],
+    "impute.Conditional": [
+      63,
+      80
+    ],
+    "impute.Conditional.draw": [
+      74,
+      80
+    ],
+    "impute.Conditional.scores": [
+      70,
+      72
+    ],
+    "impute.Pooled": [
+      168,
+      174
+    ],
+    "impute.Sample": [
+      17,
+      37
+    ],
+    "impute.Sample.column": [
+      25,
+      26
+    ],
+    "impute.Sample.subset": [
+      28,
+      37
+    ],
+    "impute.completed": [
+      123,
+      126
+    ],
+    "impute.design": [
+      49,
+      59
+    ],
+    "impute.draws": [
+      159,
+      164
+    ],
+    "impute.fit_chain": [
+      129,
+      156
+    ],
+    "impute.raw": [
+      40,
+      46
+    ],
+    "impute.regress": [
+      83,
+      99
+    ],
+    "impute.rubin": [
+      177,
+      191
+    ],
+    "incidence.Baseline": [
+      79,
+      99
+    ],
+    "incidence.Baseline.curves": [
+      93,
+      99
+    ],
+    "incidence.Baseline.merge": [
+      85,
+      91
+    ],
+    "incidence.Curve": [
+      9,
+      35
+    ],
+    "incidence.Curve.aligned": [
+      26,
+      35
+    ],
+    "incidence.Curve.at": [
+      15,
+      21
+    ],
+    "incidence.Curve.take": [
+      23,
+      24
+    ],
+    "incidence.combine": [
+      38,
+      45
+    ],
+    "incidence.observed": [
+      65,
+      75
+    ],
+    "incidence.product_integral": [
+      48,
+      62
+    ],
+    "intake.Screening": [
+      32,
+      36
+    ],
+    "intake.inventory_hosp": [
+      63,
+      80
+    ],
+    "intake.note_candidates": [
+      90,
+      125
+    ],
+    "intake.offset_lines": [
+      83,
+      87
+    ],
+    "intake.review_tables": [
+      128,
+      183
+    ],
+    "intake.screen_tables": [
+      39,
+      60
+    ],
+    "integrity.Definition": [
+      24,
+      28
+    ],
+    "integrity.FileDigest": [
+      16,
+      20
+    ],
+    "integrity.dataset_review": [
+      155,
+      168
+    ],
+    "integrity.definitions": [
+      57,
+      71
+    ],
+    "integrity.execution_checks": [
+      74,
+      101
+    ],
+    "integrity.fingerprints": [
+      191,
+      233
+    ],
+    "integrity.inventory": [
+      171,
+      188
+    ],
+    "integrity.line_count": [
+      35,
+      54
+    ],
+    "integrity.main": [
+      236,
+      248
+    ],
+    "integrity.map_review": [
+      127,
+      152
+    ],
+    "integrity.module_graph": [
+      104,
+      124
+    ],
+    "integrity.sha": [
+      31,
+      32
+    ],
+    "likelihood_audit.Audit": [
+      16,
+      35
+    ],
+    "likelihood_audit.Audit.enforce": [
+      30,
+      35
+    ],
+    "likelihood_audit.TreatmentHistory": [
+      101,
+      124
+    ],
+    "likelihood_audit.TreatmentHistory.from_draw": [
+      108,
+      124
+    ],
+    "likelihood_audit.anatomical_effects": [
+      70,
+      97
+    ],
+    "likelihood_audit.de_boor": [
+      38,
+      53
+    ],
+    "likelihood_audit.inspect_fit": [
+      163,
+      196
+    ],
+    "likelihood_audit.scalar_term": [
+      56,
+      67
+    ],
+    "likelihood_audit.unconstrained_risk_sets": [
+      127,
+      160
+    ],
+    "link.Admission": [
+      16,
+      22
+    ],
+    "link.Anchor": [
+      26,
+      44
+    ],
+    "link.Anchor.age_at": [
+      33,
+      34
+    ],
+    "link.Anchor.era": [
+      36,
+      44
+    ],
+    "link.Index": [
+      103,
+      108
+    ],
+    "link.Span": [
+      210,
+      218
+    ],
+    "link.accepted": [
+      129,
+      134
+    ],
+    "link.admissions": [
+      64,
+      81
+    ],
+    "link.anchors": [
+      84,
+      99
+    ],
+    "link.diagnoses": [
+      51,
+      61
+    ],
+    "link.excerpts": [
+      262,
+      306
+    ],
+    "link.export_table": [
+      309,
+      313
+    ],
+    "link.indices": [
+      145,
+      206
+    ],
+    "link.link_public": [
+      316,
+      348
+    ],
+    "link.local_day": [
+      47,
+      48
+    ],
+    "link.prior_diagnosis": [
+      137,
+      142
+    ],
+    "link.read_spans": [
+      221,
+      259
+    ],
+    "mimic_tables.Measurement": [
+      106,
+      110
+    ],
+    "mimic_tables.Procedure": [
+      194,
+      200
+    ],
+    "mimic_tables.TestDefinition": [
+      47,
+      50
+    ],
+    "mimic_tables.Window": [
+      31,
+      43
+    ],
+    "mimic_tables.Window.reviewed": [
+      37,
+      43
+    ],
+    "mimic_tables.assays": [
+      69,
+      102
+    ],
+    "mimic_tables.available": [
+      12,
+      13
+    ],
+    "mimic_tables.baseline_values": [
+      158,
+      176
+    ],
+    "mimic_tables.bmi_observations": [
+      139,
+      155
+    ],
+    "mimic_tables.lab_observations": [
+      113,
+      136
+    ],
+    "mimic_tables.source_folder": [
+      16,
+      27
+    ],
+    "mimic_tables.supplement_baseline": [
+      179,
+      190
+    ],
+    "mimic_tables.unit": [
+      65,
+      66
+    ],
+    "mimic_tables.upper_endoscopy": [
+      203,
+      238
+    ],
+    "outcome_audit.Agreement": [
+      12,
+      31
+    ],
+    "outcome_audit.Agreement.equal": [
+      16,
+      23
+    ],
+    "outcome_audit.Agreement.probability": [
+      25,
+      28
+    ],
+    "outcome_audit.Agreement.results": [
+      30,
+      31
+    ],
+    "outcome_audit.inspect_results": [
+      212,
+      238
+    ],
+    "outcome_audit.methods": [
+      131,
+      134
+    ],
+    "outcome_audit.reconcile_calibration": [
+      74,
+      93
+    ],
+    "outcome_audit.reconcile_decision": [
+      96,
+      113
+    ],
+    "outcome_audit.reconcile_flow": [
+      34,
+      71
+    ],
+    "outcome_audit.reconcile_models": [
+      137,
+      167
+    ],
+    "outcome_audit.reconcile_pool": [
+      116,
+      128
+    ],
+    "outcome_audit.reconcile_ratings": [
+      188,
+      209
+    ],
+    "outcome_audit.reconcile_tuning": [
+      170,
+      185
+    ],
+    "panels.accrual": [
+      116,
+      137
+    ],
+    "panels.baseline_rows": [
+      42,
+      47
+    ],
+    "panels.calibration_plot": [
+      140,
+      168
+    ],
+    "panels.decisions_plot": [
+      171,
+      193
+    ],
+    "panels.flatten": [
+      16,
+      28
+    ],
+    "panels.human_rows": [
+      81,
+      89
+    ],
+    "panels.incidence_plot": [
+      196,
+      210
+    ],
+    "panels.model_rows": [
+      50,
+      78
+    ],
+    "panels.render": [
+      213,
+      231
+    ],
+    "panels.save": [
+      108,
+      113
+    ],
+    "panels.stratum_rows": [
+      100,
+      105
+    ],
+    "panels.table": [
+      31,
+      39
+    ],
+    "panels.term_rows": [
+      92,
+      97
+    ],
+    "partition.buckets": [
+      10,
+      26
+    ],
+    "partition.folds": [
+      47,
+      55
+    ],
+    "partition.split": [
+      29,
+      44
+    ],
+    "protocol.Study": [
+      12,
+      88
+    ],
+    "protocol.Study.__post_init__": [
+      40,
+      88
+    ],
+    "protocol.set_seed": [
+      103,
+      108
+    ],
+    "protocol.settings": [
+      91,
+      100
+    ],
+    "records.Course": [
+      83,
+      107
+    ],
+    "records.Course.end": [
+      96,
+      99
+    ],
+    "records.Course.state": [
+      102,
+      107
+    ],
+    "records.Episode": [
+      111,
+      128
+    ],
+    "records.Episode.auxiliary": [
+      119,
+      128
+    ],
+    "records.Scope": [
+      76,
+      79
+    ],
+    "records.ascertain": [
+      156,
+      167
+    ],
+    "records.episodes": [
+      131,
+      153
+    ],
+    "records.flag": [
+      62,
+      65
+    ],
+    "records.read_study": [
+      250,
+      296
+    ],
+    "records.rows": [
+      28,
+      59
+    ],
+    "records.screen": [
+      188,
+      247
+    ],
+    "records.table_path": [
+      19,
+      25
+    ],
+    "records.value_of": [
+      68,
+      72
+    ],
+    "shapes.Basis": [
+      92,
+      125
+    ],
+    "shapes.Basis.fit": [
+      101,
+      108
+    ],
+    "shapes.Basis.initial": [
+      116,
+      117
+    ],
+    "shapes.Basis.labels": [
+      119,
+      125
+    ],
+    "shapes.Basis.mask": [
+      113,
+      114
+    ],
+    "shapes.Basis.matrices": [
+      110,
+      111
+    ],
+    "shapes.Shape": [
+      66,
+      74
+    ],
+    "shapes.Shape.matrix": [
+      72,
+      74
+    ],
+    "shapes.Variant": [
+      13,
+      35
+    ],
+    "shapes.Variant.fields": [
+      24,
+      32
+    ],
+    "shapes.Variant.interaction": [
+      34,
+      35
+    ],
+    "shapes.direction": [
+      38,
+      46
+    ],
+    "shapes.evaluate": [
+      55,
+      62
+    ],
+    "shapes.make_shape": [
+      77,
+      88
+    ],
+    "shapes.spline_basis": [
+      49,
+      52
+    ],
+    "summaries.describe": [
+      41,
+      82
+    ],
+    "summaries.diameter_curves": [
+      85,
+      107
+    ],
+    "summaries.distribution": [
+      24,
+      38
+    ],
+    "summaries.operation": [
+      110,
+      143
+    ],
+    "summaries.quartiles": [
+      16,
+      21
+    ],
+    "uncertainty.Statistic": [
+      14,
+      16
+    ],
+    "uncertainty.average_statistic": [
+      23,
+      26
+    ],
+    "uncertainty.delete_one_antolini": [
+      29,
+      53
+    ],
+    "uncertainty.paired_imputations": [
+      103,
+      128
+    ],
+    "uncertainty.pooled_secondary": [
+      74,
+      89
+    ],
+    "uncertainty.pooled_significance": [
+      92,
+      100
+    ],
+    "uncertainty.pooled_statistics": [
+      19,
+      20
+    ],
+    "uncertainty.transport_differences": [
+      131,
+      146
+    ],
+    "uncertainty.weighted_risk": [
+      56,
+      71
+    ]
+  }
+}
